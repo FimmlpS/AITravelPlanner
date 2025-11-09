@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>创建旅行计划 - AI旅行规划师</title>
+    <!-- 继承主布局 -->
+    <th:block th:replace="~{layouts/main :: head}" />
+</head>
+<body>
+    <!-- 导航栏 -->
+    <th:block th:replace="~{layouts/main :: navbar}" />
+
+    <main class="container mt-5 mb-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow-lg">
+                    <div class="card-header bg-primary text-white">
+                        <h2 class="text-center">创建新的旅行计划</h2>
+                    </div>
+                    <div class="card-body">
+                        <form th:action="@{/travel-plans/create}" th:object="${travelPlan}" method="post">
+                            <div class="form-group mb-4">
+                                <label for="title" class="form-label">行程标题</label>
+                                <input type="text" id="title" th:field="*{title}" class="form-control" required placeholder="例如：日本关西7日游">
+                            </div>
+
+                            <div class="form-group mb-4">
+                                <label for="destination" class="form-label">目的地</label>
+                                <input type="text" id="destination" th:field="*{destination}" class="form-control" required placeholder="例如：大阪、京都、奈良">
+                            </div>
+
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <label for="startDate" class="form-label">开始日期</label>
+                                    <input type="date" id="startDate" th:field="*{startDate}" class="form-control" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="endDate" class="form-label">结束日期</label>
+                                    <input type="date" id="endDate" th:field="*{endDate}" class="form-control" required>
+                                </div>
+                            </div>
+
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <label for="duration" class="form-label">天数</label>
+                                    <input type="number" id="duration" th:field="*{duration}" class="form-control" min="1" required placeholder="例如：7">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="budget" class="form-label">预算 (元)</label>
+                                    <input type="number" id="budget" th:field="*{budget}" class="form-control" min="0" step="0.01" required placeholder="例如：5000">
+                                </div>
+                            </div>
+
+                            <div class="form-group mb-4">
+                                <label for="description" class="form-label">行程描述</label>
+                                <textarea id="description" th:field="*{description}" class="form-control" rows="4" placeholder="简单描述一下您的旅行计划和期望..."></textarea>
+                            </div>
+
+                            <div class="form-group mb-4">
+                                <label class="form-label">旅行类型</label>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="form-check">
+                                            <input type="radio" id="type-relax" name="type" value="relax" class="form-check-input">
+                                            <label for="type-relax" class="form-check-label">休闲度假</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-check">
+                                            <input type="radio" id="type-culture" name="type" value="culture" class="form-check-input">
+                                            <label for="type-culture" class="form-check-label">文化探索</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-check">
+                                            <input type="radio" id="type-adventure" name="type" value="adventure" class="form-check-input">
+                                            <label for="type-adventure" class="form-check-label">探险活动</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="text-center mt-5">
+                                <button type="submit" class="btn btn-primary btn-lg">创建行程</button>
+                                <a href="/dashboard" class="btn btn-secondary btn-lg ml-3">返回仪表盘</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <th:block th:replace="~{layouts/main :: footer}" />
+
+    <script th:src="@{/js/main.js}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 日期选择器自动计算天数
+            const startDate = document.getElementById('startDate');
+            const endDate = document.getElementById('endDate');
+            const duration = document.getElementById('duration');
+
+            function calculateDuration() {
+                if (startDate.value && endDate.value) {
+                    const start = new Date(startDate.value);
+                    const end = new Date(endDate.value);
+                    const diffTime = Math.abs(end - start);
+                    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1; // +1 包含开始日期
+                    
+                    if (diffDays > 0) {
+                        duration.value = diffDays;
+                    }
+                }
+            }
+
+            startDate.addEventListener('change', calculateDuration);
+            endDate.addEventListener('change', calculateDuration);
+
+            // 表单验证
+            const form = document.querySelector('form');
+            form.addEventListener('submit', function(event) {
+                if (startDate.value && endDate.value) {
+                    const start = new Date(startDate.value);
+                    const end = new Date(endDate.value);
+                    if (end < start) {
+                        alert('结束日期不能早于开始日期');
+                        event.preventDefault();
+                        return false;
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

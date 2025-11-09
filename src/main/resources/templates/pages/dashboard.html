@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layouts/main :: html(~{::main})}">
+<head>
+    <title>我的行程 - AI旅行规划师</title>
+</head>
+<body>
+    <main class="container dashboard-container">
+        <div class="dashboard-header">
+            <h1>我的旅行计划</h1>
+            <button id="create-plan-btn" class="btn btn-primary">创建新行程</button>
+        </div>
+        
+        <div class="travel-plans-list">
+            <div class="plan-card" th:each="plan : ${travelPlans}">
+                <div class="plan-header">
+                    <h3 th:text="${plan.title}">日本东京之旅</h3>
+                    <span class="plan-destination" th:text="${plan.destination}">东京, 日本</span>
+                </div>
+                <div class="plan-info">
+                    <p><span class="info-label">日期：</span>
+                        <span th:text="${plan.startDate}">2025-03-10</span> 至 
+                        <span th:text="${plan.endDate}">2025-03-15</span>
+                    </p>
+                    <p><span class="info-label">天数：</span><span th:text="${plan.days}">5</span> 天</p>
+                    <p><span class="info-label">预算：</span>¥<span th:text="${plan.budget}">10000</span></p>
+                </div>
+                <div class="plan-actions">
+                    <a href="#" class="btn btn-sm btn-secondary">查看详情</a>
+                    <a href="#" class="btn btn-sm btn-secondary">编辑</a>
+                    <a href="#" class="btn btn-sm btn-danger">删除</a>
+                </div>
+            </div>
+            
+            <!-- 当没有行程计划时显示 -->
+            <div class="no-plans" th:unless="${travelPlans}">
+                <div class="no-plans-icon">🗺️</div>
+                <h3>您还没有创建任何旅行计划</h3>
+                <p>点击上方的"创建新行程"按钮，开始规划您的完美旅行！</p>
+            </div>
+        </div>
+    </main>
+    
+    <script>
+        document.getElementById('create-plan-btn').addEventListener('click', function() {
+            // 这里将来会跳转到创建行程页面或打开创建行程对话框
+            alert('创建新行程功能即将上线！');
+        });
+    </script>
+</body>
+</html>

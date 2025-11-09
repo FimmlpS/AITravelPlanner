@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI旅行规划师 - 智能旅行助手</title>
+    <!-- 引入Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- 引入Font Awesome图标 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- 引入自定义CSS -->
+    <link th:href="@{/css/style.css}" rel="stylesheet">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-plane-departure me-2"></i>AI旅行规划师
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">功能介绍</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#how-it-works">使用流程</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#testimonials">用户评价</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/login">登录</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-light text-primary ms-2" href="/register">免费注册</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <section class="hero bg-gradient-to-r from-blue-500 to-purple-600 text-white py-20">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h1 class="display-4 font-bold mb-4">智能规划您的完美旅程</h1>
+                    <p class="lead mb-6">AI旅行规划师帮助您轻松创建详细的旅行计划，管理行程安排和预算，让您的旅行更加便捷、智能和个性化。</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="/register" class="btn btn-lg btn-light text-primary">开始使用</a>
+                        <a href="#how-it-works" class="btn btn-lg btn-outline-light">了解更多</a>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <img src="https://picsum.photos/id/1036/800/600" alt="旅行规划" class="img-fluid rounded-lg shadow-lg">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 功能特性 -->
+    <section id="features" class="py-16 bg-light">
+        <div class="container">
+            <div class="text-center mb-12">
+                <h2 class="display-5 font-bold text-gray-800">强大功能，轻松旅行</h2>
+                <p class="text-lg text-gray-600 mt-2">我们提供全方位的旅行规划工具，满足您的各种需求</p>
+            </div>
+            
+            <div class="row gap-8">
+                <!-- 功能卡片1 -->
+                <div class="col-md-4">
+                    <div class="feature-card bg-white rounded-xl shadow-lg p-6 transition-transform hover:scale-105">
+                        <div class="icon-circle bg-blue-100 text-blue-500 w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                            <i class="fas fa-suitcase text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">旅行计划管理</h3>
+                        <p class="text-gray-600">创建、编辑和管理多个旅行计划，设置目的地、日期和预算，轻松组织您的行程。</p>
+                    </div>
+                </div>
+                
+                <!-- 功能卡片2 -->
+                <div class="col-md-4">
+                    <div class="feature-card bg-white rounded-xl shadow-lg p-6 transition-transform hover:scale-105">
+                        <div class="icon-circle bg-green-100 text-green-500 w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                            <i class="fas fa-route text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">行程安排</h3>
+                        <p class="text-gray-600">为每个旅行日添加详细行程，包括景点、餐厅和活动，使用地图直观查看路线。</p>
+                    </div>
+                </div>
+                
+                <!-- 功能卡片3 -->
+                <div class="col-md-4">
+                    <div class="feature-card bg-white rounded-xl shadow-lg p-6 transition-transform hover:scale-105">
+                        <div class="icon-circle bg-yellow-100 text-yellow-500 w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                            <i class="fas fa-money-bill-wave text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">费用管理</h3>
+                        <p class="text-gray-600">记录和分类旅行中的各项费用，实时查看预算使用情况，帮助您控制支出。</p>
+                    </div>
+                </div>
+                
+                <!-- 功能卡片4 -->
+                <div class="col-md-4">
+                    <div class="feature-card bg-white rounded-xl shadow-lg p-6 transition-transform hover:scale-105">
+                        <div class="icon-circle bg-red-100 text-red-500 w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                            <i class="fas fa-robot text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">AI智能建议</h3>
+                        <p class="text-gray-600">基于您的喜好和目的地，AI为您推荐景点、餐厅和活动，打造个性化旅行体验。</p>
+                    </div>
+                </div>
+                
+                <!-- 功能卡片5 -->
+                <div class="col-md-4">
+                    <div class="feature-card bg-white rounded-xl shadow-lg p-6 transition-transform hover:scale-105">
+                        <div class="icon-circle bg-purple-100 text-purple-500 w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                            <i class="fas fa-map-marker-alt text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">地图集成</h3>
+                        <p class="text-gray-600">集成高德地图，显示景点位置、路线规划和周边服务，让您的旅行更顺畅。</p>
+                    </div>
+                </div>
+                
+                <!-- 功能卡片6 -->
+                <div class="col-md-4">
+                    <div class="feature-card bg-white rounded-xl shadow-lg p-6 transition-transform hover:scale-105">
+                        <div class="icon-circle bg-indigo-100 text-indigo-500 w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                            <i class="fas fa-microphone text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">语音输入</h3>
+                        <p class="text-gray-600">支持语音记录旅行笔记和添加行程，解放双手，随时记录美好瞬间。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 工作流程 -->
+    <section id="how-it-works" class="py-16 bg-white">
+        <div class="container">
+            <div class="text-center mb-12">
+                <h2 class="display-5 font-bold text-gray-800">简单三步，规划完美旅程</h2>
+                <p class="text-lg text-gray-600 mt-2">从想法到行程，轻松实现</p>
+            </div>
+            
+            <div class="row gap-8">
+                <!-- 步骤1 -->
+                <div class="col-md-4 text-center">
+                    <div class="step-circle bg-blue-500 text-white w-20 h-20 rounded-full flex items-center justify-center mb-4 mx-auto">
+                        <span class="text-2xl font-bold">1</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">创建旅行计划</h3>
+                    <p class="text-gray-600">设置目的地、日期范围和预算，AI旅行规划师将为您提供初步建议。</p>
+                </div>
+                
+                <!-- 步骤2 -->
+                <div class="col-md-4 text-center">
+                    <div class="step-circle bg-blue-500 text-white w-20 h-20 rounded-full flex items-center justify-center mb-4 mx-auto">
+                        <span class="text-2xl font-bold">2</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">定制行程安排</h3>
+                    <p class="text-gray-600">根据AI建议和个人喜好，添加或调整每日行程、景点和活动安排。</p>
+                </div>
+                
+                <!-- 步骤3 -->
+                <div class="col-md-4 text-center">
+                    <div class="step-circle bg-blue-500 text-white w-20 h-20 rounded-full flex items-center justify-center mb-4 mx-auto">
+                        <span class="text-2xl font-bold">3</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">管理旅行预算</h3>
+                    <p class="text-gray-600">记录和分类旅行费用，实时查看预算使用情况，让旅行更加经济实惠。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 用户评价 -->
+    <section id="testimonials" class="py-16 bg-light">
+        <div class="container">
+            <div class="text-center mb-12">
+                <h2 class="display-5 font-bold text-gray-800">用户们怎么说</h2>
+                <p class="text-lg text-gray-600 mt-2">听听我们的用户分享他们的旅行体验</p>
+            </div>
+            
+            <div class="row gap-6">
+                <!-- 评价1 -->
+                <div class="col-md-4">
+                    <div class="testimonial-card bg-white rounded-xl shadow-lg p-6">
+                        <div class="stars text-yellow-400 mb-3">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-gray-600 mb-4">"AI旅行规划师帮我规划了一次完美的日本之旅。智能推荐的景点和餐厅都非常棒，预算管理功能也让我能够控制支出。强烈推荐！"</p>
+                        <div class="d-flex items-center">
+                            <img src="https://picsum.photos/id/1027/60/60" alt="用户头像" class="w-12 h-12 rounded-full mr-3">
+                            <div>
+                                <h4 class="font-bold">李小明</h4>
+                                <p class="text-gray-500 text-sm">日本东京之旅</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 评价2 -->
+                <div class="col-md-4">
+                    <div class="testimonial-card bg-white rounded-xl shadow-lg p-6">
+                        <div class="stars text-yellow-400 mb-3">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p class="text-gray-600 mb-4">"作为一个经常出差的商务人士，这款应用帮我节省了大量规划时间。行程安排和费用记录功能非常实用，界面也很友好。"</p>
+                        <div class="d-flex items-center">
+                            <img src="https://picsum.photos/id/1012/60/60" alt="用户头像" class="w-12 h-12 rounded-full mr-3">
+                            <div>
+                                <h4 class="font-bold">张华</h4>
+                                <p class="text-gray-500 text-sm">商务旅行</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 评价3 -->
+                <div class="col-md-4">
+                    <div class="testimonial-card bg-white rounded-xl shadow-lg p-6">
+                        <div class="stars text-yellow-400 mb-3">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-gray-600 mb-4">"带家人去欧洲旅行，使用这个应用规划了整个行程。AI推荐的适合家庭的景点非常贴心，孩子们都很开心！预算功能也帮我们控制了开支。"</p>
+                        <div class="d-flex items-center">
+                            <img src="https://picsum.photos/id/1000/60/60" alt="用户头像" class="w-12 h-12 rounded-full mr-3">
+                            <div>
+                                <h4 class="font-bold">王芳</h4>
+                                <p class="text-gray-500 text-sm">欧洲家庭游</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA区域 -->
+    <section class="cta bg-primary py-16 text-white">
+        <div class="container text-center">
+            <h2 class="display-5 font-bold mb-4">准备好开始您的下一次旅行了吗？</h2>
+            <p class="text-xl mb-8">立即注册AI旅行规划师，享受智能旅行规划体验</p>
+            <a href="/register" class="btn btn-lg btn-light text-primary px-8 py-3 rounded-full font-bold">免费注册</a>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-8">
+                    <h3 class="text-2xl font-bold mb-4">
+                        <i class="fas fa-plane-departure me-2"></i>AI旅行规划师
+                    </h3>
+                    <p class="text-gray-400 mb-4">智能旅行助手，让您的每一次旅行都更加便捷、智能和个性化。</p>
+                    <div class="social-icons">
+                        <a href="#" class="text-gray-400 hover:text-white me-3"><i class="fab fa-weixin text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white me-3"><i class="fab fa-weibo text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-github text-xl"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-8">
+                    <h4 class="text-lg font-bold mb-4">快速链接</h4>
+                    <ul class="text-gray-400">
+                        <li class="mb-2"><a href="/" class="hover:text-white">首页</a></li>
+                        <li class="mb-2"><a href="#features" class="hover:text-white">功能介绍</a></li>
+                        <li class="mb-2"><a href="#how-it-works" class="hover:text-white">使用流程</a></li>
+                        <li class="mb-2"><a href="#testimonials" class="hover:text-white">用户评价</a></li>
+                        <li><a href="/login" class="hover:text-white">登录</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-md-4">
+                    <h4 class="text-lg font-bold mb-4">联系我们</h4>
+                    <ul class="text-gray-400">
+                        <li class="mb-2"><i class="fas fa-envelope mr-2"></i>contact@aitravelplanner.com</li>
+                        <li class="mb-2"><i class="fas fa-phone mr-2"></i>400-123-4567</li>
+                        <li><i class="fas fa-map-marker-alt mr-2"></i>北京市海淀区中关村科技园区</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 AI旅行规划师. 保留所有权利。</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 引入Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- 引入自定义JS -->
+    <script th:src="@{/js/main.js}"></script>
+</body>
+</html>

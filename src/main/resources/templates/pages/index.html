@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layouts/main :: html(~{::main})}">
+<head>
+    <title>AI旅行规划师 - 智能旅行助手</title>
+</head>
+<body>
+    <main class="container">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>智能旅行，从这里开始</h1>
+                <p>AI驱动的旅行规划师，为您创建个性化的完美旅程</p>
+                <div class="cta-buttons">
+                    <a th:href="@{/login}" class="btn btn-primary">开始规划</a>
+                    <a th:href="@{/register}" class="btn btn-secondary">免费注册</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <h2>核心功能</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🗺️</div>
+                    <h3>智能行程规划</h3>
+                    <p>通过AI了解您的需求，自动生成详细的旅行路线和建议</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>费用预算管理</h3>
+                    <p>智能预算分析，语音记录开销，轻松管理旅行财务</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎤</div>
+                    <h3>语音交互</h3>
+                    <p>支持语音输入目的地、日期、预算等，解放双手</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📍</div>
+                    <h3>地图导航</h3>
+                    <p>集成高德地图，提供精准的位置服务和导航功能</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="how-it-works">
+            <h2>如何使用</h2>
+            <div class="steps">
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <h3>告诉我们您的需求</h3>
+                    <p>语音或文字输入旅行目的地、日期、预算等信息</p>
+                </div>
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <h3>AI生成个性化行程</h3>
+                    <p>基于您的需求和偏好，AI自动生成详细的旅行计划</p>
+                </div>
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <h3>轻松管理和调整</h3>
+                    <p>随时修改行程、记录费用、获取实时建议</p>
+                </div>
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <h3>享受智能旅行体验</h3>
+                    <p>带着AI助手，轻松愉快地完成您的旅行</p>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

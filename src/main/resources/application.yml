@@ -1,0 +1,76 @@
+spring:
+  application:
+    name: AITravelPlanner
+  
+  # 数据源配置
+  datasource:
+    url: ${spring.datasource.url}
+    username: ${spring.datasource.username}
+    password: ${spring.datasource.password}
+    driver-class-name: org.postgresql.Driver
+  
+  # JPA配置
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+  
+  # Thymeleaf配置
+  thymeleaf:
+    cache: false
+    mode: HTML
+    encoding: UTF-8
+    prefix: classpath:/templates/
+    suffix: .html
+  
+  # 文件上传配置
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+# 服务器配置
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+# 安全配置
+security:
+  user:
+    name: ${spring.security.user.name}
+    password: ${spring.security.user.password}
+
+# 日志配置
+logging:
+  level:
+    root: INFO
+    com.example.aitravelplanner: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# API密钥配置（从application.properties读取）
+supabase:
+  url: ${supabase.url}
+  anon:
+    key: ${supabase.anon.key}
+  service:
+    key: ${supabase.service.key}
+
+xfyun:
+  app-id: ${xfyun.app-id}
+  api-key: ${xfyun.api-key}
+  api-secret: ${xfyun.api-secret}
+
+gaode:
+  map:
+    key: ${gaode.map.key}
+
+openai:
+  api:
+    key: ${openai.api.key}
+    url: ${openai.api.url}

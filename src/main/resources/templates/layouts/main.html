@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title} ?: 'AI旅行规划师'">AI旅行规划师</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <!-- 引入高德地图API -->
+    <script type="text/javascript" th:src="|https://webapi.amap.com/maps?v=2.0&key=${@environment.getProperty('gaode.map.key')}|"></script>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <a href="/" class="logo">AI旅行规划师</a>
+                <div class="nav-links">
+                    <a th:href="@{/}" th:classappend="${currentPage == 'home'} ? 'active'">首页</a>
+                    <a th:href="@{/dashboard}" th:classappend="${currentPage == 'dashboard'} ? 'active'" sec:authorize="isAuthenticated()">我的行程</a>
+                    <a th:href="@{/login}" th:unless="${#authentication.isAuthenticated()}">登录</a>
+                    <a th:href="@{/register}" th:unless="${#authentication.isAuthenticated()}">注册</a>
+                    <a th:href="@{/logout}" sec:authorize="isAuthenticated()">退出</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container" th:fragment="content">
+        <!-- 内容将被具体页面替换 -->
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 AI旅行规划师 - 让旅行更智能</p>
+        </div>
+    </footer>
+
+    <script th:src="@{/js/main.js}"></script>
+</body>
+</html>

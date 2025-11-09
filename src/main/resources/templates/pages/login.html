@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>登录 - AI旅行规划师</title>
+    <!-- 继承主布局 -->
+    <th:block th:replace="~{layouts/main :: head}" />
+</head>
+<body>
+    <!-- 导航栏 -->
+    <th:block th:replace="~{layouts/main :: navbar}" />
+
+    <main class="container mt-5 mb-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card shadow-lg">
+                    <div class="card-header bg-primary text-white text-center">
+                        <h2>欢迎回来</h2>
+                        <p>登录您的账户继续规划旅行</p>
+                    </div>
+                    <div class="card-body">
+                        <!-- 错误消息显示 - Spring Security风格 -->
+                        <div th:if="${param.error != null}" class="alert alert-danger text-center mb-4">
+                            邮箱或密码错误，请重试。
+                        </div>
+                        
+                        <!-- 成功消息显示 -->
+                        <div th:if="${message}" class="alert alert-success text-center mb-4">
+                            <span th:text="${message}"></span>
+                        </div>
+                        
+                        <form th:action="@{/login}" method="post">
+                            <div class="form-group mb-4">
+                                <label for="email" class="form-label">邮箱</label>
+                                <input type="email" id="email" name="email" class="form-control" placeholder="请输入您的邮箱" required>
+                            </div>
+                            <div class="form-group mb-4">
+                                <label for="password" class="form-label">密码</label>
+                                <input type="password" id="password" name="password" class="form-control" placeholder="请输入您的密码" required>
+                            </div>
+                            <div class="form-check mb-4">
+                                <input type="checkbox" id="remember-me" name="remember-me" class="form-check-input">
+                                <label for="remember-me" class="form-check-label">记住我</label>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">登录</button>
+                        </form>
+                        <div class="text-center mt-4">
+                            <p>还没有账户？<a th:href="@{/register}">立即注册</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <th:block th:replace="~{layouts/main :: footer}" />
+
+    <script th:src="@{/js/main.js}"></script>
+</body>
+</html>
